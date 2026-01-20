@@ -1,0 +1,68 @@
+<html>
+     <head>
+<style>
+    body{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+    
+    a {
+        text-decoration: none;
+    }
+
+    .box {
+        font-size: 20px;
+        color: white;
+        height: 250px;
+        width: 350px;
+        border-radius: 10px;
+        background: #191919;
+        flex-direction: column;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .buttons-container {
+        display: flex;
+        justify-content: space-around;
+        height: 50px;
+        width: 150px;
+    }
+
+    button {
+        height: 30px;
+        width: 50px;
+        background: white;
+        border-radius: 5px;
+        color: blue;
+        font-weight: 600;
+
+    }
+</style>
+     </head>
+     <body>
+        <div class="box">
+            <p> Você é hétero?</p>
+            <div class="buttons-container">
+                <button>
+                      <a href="https://s2-ug.ap4r.com/image-aigc-article/seoPic/origin/397173128d17ba053a5c8f575ab2601abc49198d.jpg">Não</a>
+                </button>
+             <button id="no">Sim</button>
+            </div>
+        </div>
+     </body>
+     <script>
+        let button = document.getElementById('no');
+        let height = window.innerHeight - 50;
+        let windth = window.innerWidth - 50;
+
+    button.addEventListener('mouseover' , function(){
+        button.style.position = "absolute";
+        button.style.top = Math.random() * height + "px";
+        button.style.left = Math.random() * windth + "px";
+    })
+     </script>
+</html>

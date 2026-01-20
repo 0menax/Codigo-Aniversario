@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Aniversário MAX MILLER!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f8ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+            color: #333;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container {
+            z-index: 10;
+            animation: fadeIn 2s ease-out;
+        }
+
+        h1 {
+            font-size: 3em;
+            color: #ff69b4;
+            animation: colorChange 1s infinite alternate;
+        }
+
+        .message {
+            font-size: 1.5em;
+            margin-top: 20px;
+            color: #333;
+            animation: slideUp 2s ease-out;
+        }
+
+        .button {
+            padding: 15px 30px;
+            font-size: 1.2em;
+            background-color: #ff69b4;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 20px;
+            animation: pulse 1.5s infinite;
+        }
+
+        .button:hover {
+            background-color: #ff1493;
+        }
+
+        @keyframes colorChange {
+            0% {
+                color: #ff69b4;
+            }
+            100% {
+                color: #ff1493;
+            }
+        }
+
+        @keyframes slideUp {
+            0% {
+                transform: translateY(100px);
+                opacity: 0;
+            }
+            100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .confetti {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .confetti div {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #ff69b4;
+            border-radius: 50%;
+            animation: fall 3s infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .image-container {
+            display: none;
+            position: absolute;
+            top: 80%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 5;
+            opacity: 0;
+            transition: opacity 2s ease;
+        }
+
+        .image-container.show {
+            display: block;
+            opacity: 1;
+        }
+
+        .image-container img {
+            max-width: 200px; 
+            border-radius: 10px;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Feliz Aniversáriooo</h1>
+        <div class="message">vai comemorar SIM🎉</div>
+        <button class="button" onclick="showConfettiAndImage()">Clique se você for gay!</button>
+    </div>
+
+    <div class="confetti" id="confetti"></div>
+
+   
+    <div class="image-container" id="imageContainer">
+        <img src="https://img.ifunny.co/images/6dbcfec2841043831b1dd4f388a0bed95a126a4264473f29868135abf3fa0851_1.jpg">
+    </div>
+
+    <script>
+      
+        function showConfettiAndImage() {
+            
+            showConfetti();
+
+           
+            const imageContainer = document.getElementById('imageContainer');
+            imageContainer.classList.add('show');
+        }
+
+       
+        function showConfetti() {
+            const confettiContainer = document.getElementById('confetti');
+            for (let i = 0; i < 100; i++) {
+                const confettiPiece = document.createElement('div');
+               
+                confettiPiece.style.left = `${Math.random() * 100}%`;
+                confettiPiece.style.animationDelay = `${Math.random() * 3}s`;
+                confettiPiece.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 70%)`;
+                confettiContainer.appendChild(confettiPiece);
+            }
+        }
+    </script>
+</body>
+</html>
